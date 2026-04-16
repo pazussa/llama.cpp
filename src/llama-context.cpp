@@ -3181,6 +3181,24 @@ int32_t llama_set_adapters_lora(
     return 0;
 }
 
+int32_t llama_set_adapter_lora(
+            llama_context * ctx,
+            llama_adapter_lora * adapter,
+            float scale) {
+    if (adapter == nullptr) {
+        return -1;
+    }
+
+    llama_adapter_lora * adapters[] = { adapter };
+    float scales[] = { scale };
+
+    return llama_set_adapters_lora(ctx, adapters, 1, scales);
+}
+
+int32_t llama_clear_adapter_lora(llama_context * ctx) {
+    return llama_set_adapters_lora(ctx, nullptr, 0, nullptr);
+}
+
 int32_t llama_set_adapter_cvec(
         llama_context * ctx,
           const float * data,
@@ -3191,6 +3209,16 @@ int32_t llama_set_adapter_cvec(
     bool res = ctx->set_adapter_cvec(data, len, n_embd, il_start, il_end);
 
     return res ? 0 : -1;
+}
+
+int32_t llama_apply_adapter_cvec(
+        llama_context * ctx,
+          const float * data,
+               size_t   len,
+              int32_t   n_embd,
+              int32_t   il_start,
+              int32_t   il_end) {
+    return llama_set_adapter_cvec(ctx, data, len, n_embd, il_start, il_end);
 }
 
 //

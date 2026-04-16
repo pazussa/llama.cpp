@@ -680,6 +680,17 @@ extern "C" {
             size_t n_adapters,
             float * scales);
 
+        // Legacy compatibility wrappers kept for older JNI/third-party binaries.
+        DEPRECATED(LLAMA_API int32_t llama_set_adapter_lora(
+            struct llama_context * ctx,
+            struct llama_adapter_lora * adapter,
+            float scale),
+            "use llama_set_adapters_lora instead");
+
+        DEPRECATED(LLAMA_API int32_t llama_clear_adapter_lora(
+            struct llama_context * ctx),
+            "use llama_set_adapters_lora with an empty adapter list instead");
+
     // Apply a loaded control vector to a llama_context, or if data is NULL, clear
     // the currently loaded vector.
     // n_embd should be the size of a single layer's control, and data should point
@@ -693,6 +704,15 @@ extern "C" {
                          int32_t   n_embd,
                          int32_t   il_start,
                          int32_t   il_end);
+
+        DEPRECATED(LLAMA_API int32_t llama_apply_adapter_cvec(
+            struct llama_context * ctx,
+                 const float * data,
+                  size_t   len,
+                 int32_t   n_embd,
+                 int32_t   il_start,
+                 int32_t   il_end),
+            "use llama_set_adapter_cvec instead");
 
     //
     // Memory
